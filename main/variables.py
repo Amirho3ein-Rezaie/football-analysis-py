@@ -45,9 +45,6 @@ SUB_ANALYSIS = [
     # 4. Home & Away Performance
     [
         "Home vs Away Results",  # Comparison of teams' results at home and away.
-        "Home Wins vs Away Wins",  # Comparison of home wins and away wins.
-        "Home vs Away Goals Scored",  # Comparison of goals scored at home and away.
-        "Home vs Away Goals Conceded",  # Comparison of goals conceded at home and away.
         "Home Performance Rankings",  # Ranking of teams based on their home performance.
         "Away Performance Rankings",  # Ranking of teams based on their away performance.
     ],
@@ -96,10 +93,9 @@ FUNC_LIST = [  # test list in dev will be full of functions
     ],
     # 4. Home & Away Performance
     [
-        lambda: home_away.home_away_result(select_season(), select_team(select_league())),
-        "Home Wins vs Away Wins",
-        "Home vs Away Goals Scored",
-        "Home vs Away Goals Conceded",
+        lambda: home_away.home_away_result(
+            select_season(), select_team(select_league())
+        ),
         "Home Performance Rankings",
         "Away Performance Rankings",
     ],
