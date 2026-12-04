@@ -1,7 +1,13 @@
 from analysis import leagues
 from analysis import standings
 from analysis import teams
-from analysis.tools import select_league, select_season, select_result_match
+from analysis import home_away
+from analysis.tools import (
+    select_league,
+    select_season,
+    select_result_match,
+    select_team,
+)
 
 # varialbes
 DEBUG = True
@@ -90,7 +96,7 @@ FUNC_LIST = [  # test list in dev will be full of functions
     ],
     # 4. Home & Away Performance
     [
-        "Home vs Away Results",
+        lambda: home_away.home_away_result(select_season(), select_team(select_league())),
         "Home Wins vs Away Wins",
         "Home vs Away Goals Scored",
         "Home vs Away Goals Conceded",
