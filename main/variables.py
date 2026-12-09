@@ -96,8 +96,8 @@ FUNC_LIST = [  # test list in dev will be full of functions
         lambda: home_away.home_away_result(
             select_season(), select_team(select_league())
         ),
-        "Home Performance Rankings",
-        "Away Performance Rankings",
+        lambda: home_away.home_performance_ranking(select_season(), select_league()),
+        lambda: home_away.away_performance_ranking(select_season(), select_league()),
     ],
     # 5. Goal Statistics
     [

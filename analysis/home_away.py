@@ -156,3 +156,17 @@ def home_performance_ranking(season: int, league: str, show: bool = True) -> Dat
         dataframe_as_table(dataframe=dataframe)
 
     return dataframe
+
+
+def away_performance_ranking(season: int, league: str, show: bool = True) -> DataFrame:
+    "Ranking the team's one league based on the Away data."
+
+    dataframe = home_away_performance_ranking(
+        season=season, league=league, venue="Away"
+    )
+
+    if show:
+        print("\n" + "=== Away Preformance ===", end="")
+        dataframe_as_table(dataframe=dataframe)
+
+    return dataframe
