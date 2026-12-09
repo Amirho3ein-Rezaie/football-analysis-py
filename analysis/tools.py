@@ -114,3 +114,26 @@ def select_teams() -> list:
         print()
 
     return teams
+
+
+def teams_league(league: str, season: int) -> list:
+    "Returns the teams that are in the league or in the specific season."
+
+    dataframe = data.get_data()
+
+    condition = (dataframe["League"] == league) & (dataframe["Season"] == season)
+
+    if season == 0:
+        condition = dataframe["League"] == league
+
+    # get teams
+    teams = (
+        dataframe.loc[
+            condition,
+            "Home-Team",
+        ]
+        .unique()
+        .tolist()
+    )
+
+    return teams
