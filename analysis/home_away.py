@@ -1,6 +1,7 @@
 from data.data import data
 from pandas import DataFrame
 from tools.func import dataframe_as_table
+from .tools import teams_league
 
 
 def home_away_result(season: int, team: str, show: bool = True) -> DataFrame:
@@ -95,5 +96,57 @@ def home_away_result(season: int, team: str, show: bool = True) -> DataFrame:
     if show:
         print()
         dataframe_as_table(result)
+
+    return result
+
+
+def home_away_performance_ranking(
+    season: int, league: str, ha: str, show: bool = True
+) -> DataFrame:
+    "Ranking one league's teams by the data of the home or away matches that they have played."
+
+    teams = teams_league(league=league, season=season)
+
+    # get the data and prepare the datas
+    temp_result = []
+    for team in teams:
+        data_team = home_away_result(season=season, team=team, show=False).drop(
+            columns=[ha]
+        )
+
+        matches_played = data_team.loc[
+            data_team["Metric"] == "Matches Played", ha
+        ].iloc[0]
+        wins = data_team.loc[data_team["Metric"] == "Wins", ha].iloc[0]
+        draws = data_team.loc[data_team["Metric"] == "Draws", ha].iloc[0]
+        losses = data_team.loc[data_team["Metric"] == "Losses", ha].iloc[0]
+
+        goals_scored = data_team.loc[data_team["Metric"] == "Goals Scored", ha].iloc[0]
+        goals_conceded = data_team.loc[
+            data_team["Metric"] == "Goals Conceded", ha
+        ].iloc[0]
+
+        point = wins * 3 + draws * 1
+
+        temp_result.append(
+            {
+                "Team": team,
+                "League": league,
+                "Season": season,
+                "Matches": matches_played,
+                "Wins": wins,
+                "Draws": draws,
+                "losses": losses,
+                "Goals Scored": goals_scored,
+                "Goals Conceded": goals_conceded,
+                f"{ha} Points": point,
+            }
+        )
+
+    result = DataFrame(temp_result)
+
+    if show:
+        print("\n" + f"=== The {ha} Performance ===", end="")
+        dataframe_as_table(result.sort_values(f"{ha} Points", ascending=False))
 
     return result
