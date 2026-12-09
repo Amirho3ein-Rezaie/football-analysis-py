@@ -100,9 +100,7 @@ def home_away_result(season: int, team: str, show: bool = True) -> DataFrame:
     return result
 
 
-def home_away_performance_ranking(
-    season: int, league: str, ha: str, show: bool = True
-) -> DataFrame:
+def home_away_performance_ranking(season: int, league: str, venue: str) -> DataFrame:
     "Ranking one league's teams by the data of the home or away matches that they have played."
 
     teams = teams_league(league=league, season=season)
@@ -110,20 +108,20 @@ def home_away_performance_ranking(
     # get the data and prepare the datas
     temp_result = []
     for team in teams:
-        data_team = home_away_result(season=season, team=team, show=False).drop(
-            columns=[ha]
-        )
+        data_team = home_away_result(season=season, team=team, show=False)
 
         matches_played = data_team.loc[
-            data_team["Metric"] == "Matches Played", ha
+            data_team["Metric"] == "Matches Played", venue
         ].iloc[0]
-        wins = data_team.loc[data_team["Metric"] == "Wins", ha].iloc[0]
-        draws = data_team.loc[data_team["Metric"] == "Draws", ha].iloc[0]
-        losses = data_team.loc[data_team["Metric"] == "Losses", ha].iloc[0]
+        wins = data_team.loc[data_team["Metric"] == "Wins", venue].iloc[0]
+        draws = data_team.loc[data_team["Metric"] == "Draws", venue].iloc[0]
+        losses = data_team.loc[data_team["Metric"] == "Losses", venue].iloc[0]
 
-        goals_scored = data_team.loc[data_team["Metric"] == "Goals Scored", ha].iloc[0]
+        goals_scored = data_team.loc[data_team["Metric"] == "Goals Scored", venue].iloc[
+            0
+        ]
         goals_conceded = data_team.loc[
-            data_team["Metric"] == "Goals Conceded", ha
+            data_team["Metric"] == "Goals Conceded", venue
         ].iloc[0]
 
         point = wins * 3 + draws * 1
@@ -136,17 +134,25 @@ def home_away_performance_ranking(
                 "Matches": matches_played,
                 "Wins": wins,
                 "Draws": draws,
-                "losses": losses,
+                "Losses": losses,
                 "Goals Scored": goals_scored,
                 "Goals Conceded": goals_conceded,
-                f"{ha} Points": point,
+                f"{venue} Points": point,
             }
         )
 
-    result = DataFrame(temp_result)
+    return DataFrame(temp_result)
+
+
+def home_performance_ranking(season: int, league: str, show: bool = True) -> DataFrame:
+    "Ranking the team's one league based on the home data."
+
+    dataframe = home_away_performance_ranking(
+        season=season, league=league, venue="Home"
+    )
 
     if show:
-        print("\n" + f"=== The {ha} Performance ===", end="")
-        dataframe_as_table(result.sort_values(f"{ha} Points", ascending=False))
+        print("\n" + "=== Home Preformance ===", end="")
+        dataframe_as_table(dataframe=dataframe)
 
-    return result
+    return dataframe
