@@ -1,15 +1,16 @@
 from data.data import data
 from pandas import DataFrame
 from tools.func import dataframe_as_table
-from .tools import teams_league
+from .tools import teams_league, select_team
 
 
-def home_away_result(season: int, team: str, show: bool = True) -> DataFrame:
+def home_away_result(season: int, league: str, show: bool = True) -> DataFrame:
     "Compares a team's performance in home and away matches."
 
     dataframe = data.get_data()
+    team = select_team(league=league)
 
-    mask = (dataframe["Season"] == season) & (
+    mask = ((dataframe["Season"] == season) & (dataframe["League"] == league)) & (
         (dataframe["Home-Team"] == team) | (dataframe["Away-Team"] == team)
     )
 
