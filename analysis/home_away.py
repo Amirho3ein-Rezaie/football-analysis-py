@@ -4,11 +4,12 @@ from tools.func import dataframe_as_table
 from .tools import teams_league, select_team
 
 
-def home_away_result(season: int, league: str, show: bool = True) -> DataFrame:
+def home_away_result(season: int, league: str, team: str = "", show: bool = True) -> DataFrame:
     "Compares a team's performance in home and away matches."
 
     dataframe = data.get_data()
-    team = select_team(league=league)
+    if team == "":
+        team = select_team(league=league)
 
     mask = ((dataframe["Season"] == season) & (dataframe["League"] == league)) & (
         (dataframe["Home-Team"] == team) | (dataframe["Away-Team"] == team)
@@ -109,7 +110,7 @@ def home_away_performance_ranking(season: int, league: str, venue: str) -> DataF
     # get the data and prepare the datas
     temp_result = []
     for team in teams:
-        data_team = home_away_result(season=season, team=team, show=False)
+        data_team = home_away_result(season=season, league=league, team=team, show=False)
 
         matches_played = data_team.loc[
             data_team["Metric"] == "Matches Played", venue
