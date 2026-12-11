@@ -143,7 +143,7 @@ def dataframe_as_table(dataframe: DataFrame, number_columns: list = []) -> None:
 
         len_column = [len(str(column))]
         for index in range(len(dataframe[column])):
-            len_column.append(len(str(dataframe[column][index])))
+            len_column.append(len(str(dataframe[column].iloc[index])))
 
         length.append(max(len_column))
 
