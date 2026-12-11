@@ -1,7 +1,4 @@
-from analysis import leagues
-from analysis import standings
-from analysis import teams
-from analysis import home_away
+from analysis import goal, leagues, standings, teams, home_away
 from analysis.tools import select_league, select_season, select_result_match
 
 # varialbes
@@ -45,9 +42,6 @@ SUB_ANALYSIS = [
     ],
     # 5. Goal Statistics
     [
-        "Top Scoring Teams",  # Teams with the highest number of goals scored.
-        "Teams with Fewest Goals Conceded",  # Teams that conceded the fewest goals.
-        "Average Goals per Team",  # Average total goals scored by each team.
         "Highest Scoring Matches",  # Matches with the highest total number of goals.
         "Goal Distribution",  # Distribution of goals scored across matches.
     ],
@@ -94,10 +88,7 @@ FUNC_LIST = [  # test list in dev will be full of functions
     ],
     # 5. Goal Statistics
     [
-        "Top Scoring Teams",
-        "Teams with Fewest Goals Conceded",
-        "Average Goals per Team",
-        "Highest Scoring Matches",
+        lambda: goal.top_scoring_matches(select_season(), select_league(), head=10),
         "Goal Distribution",
     ],
     # # 6. Team Form Analysis
