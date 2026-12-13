@@ -35,6 +35,7 @@ def top_scoring_matches(
 
 
 def goal_distribution(season: int, league: str, team: str = "") -> DataFrame:
+    "Make one general Frequency table for League matches and Team matches"
 
     dataframe = data.get_data()
 
@@ -44,7 +45,6 @@ def goal_distribution(season: int, league: str, team: str = "") -> DataFrame:
         condition &= (dataframe["Home-Team"] == team) | (dataframe["Away-Team"] == team)
 
     dataframe = dataframe.loc[condition]
-    dataframe = dataframe[["League", "Season", "Home-Team", "Away-Team", "Total-Goals"]]
 
     # make the frequency table of total goals
     dataframe = dataframe.groupby("Total-Goals").size().reset_index(name="Frequency")
