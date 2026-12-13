@@ -31,3 +31,31 @@ def top_scoring_matches(
         )
 
     return matches
+
+
+def goal_distribution(season: int, league: str, team: str = "") -> DataFrame:
+
+    dataframe = data.get_data()
+
+    # filter the data for getting the matches played in the league or played by a team
+    condition = (dataframe["Season"] == season) & (dataframe["League"] == league)
+    if team:
+        condition &= (dataframe["Home-Team"] == team) | (dataframe["Away-Team"] == team)
+
+    dataframe = dataframe.loc[condition]
+    dataframe = dataframe[["League", "Season", "Home-Team", "Away-Team", "Total-Goals"]]
+
+    # make the frequency table of total goals
+    dataframe = dataframe.groupby("Total-Goals").size().reset_index(name="Frequency")
+
+    # # add some columns
+    dataframe["Relative-Frequency"] = (
+        dataframe["Frequency"] / dataframe["Frequency"].sum() * 100
+    ).round(2)
+
+    dataframe["Cumulative-Frequency"] = dataframe["Frequency"].cumsum()
+    dataframe["Cumulative-Relative-Frequency"] = (
+        dataframe["Cumulative-Frequency"] / dataframe["Frequency"].sum() * 100
+    ).round(2)
+
+    return dataframe
