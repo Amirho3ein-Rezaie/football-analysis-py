@@ -43,7 +43,8 @@ SUB_ANALYSIS = [
     # 5. Goal Statistics
     [
         "Highest Scoring Matches",  # Matches with the highest total number of goals.
-        "Goal Distribution",  # Distribution of goals scored across matches.
+        "League Goal Distribution",  # Distribution of goals scored across one league matches.
+        "Team Goal Distribution",  # Distribution of goals scored across one team matches.
     ],
     # # 6. Team Form Analysis
     # [
@@ -89,7 +90,8 @@ FUNC_LIST = [  # test list in dev will be full of functions
     # 5. Goal Statistics
     [
         lambda: goal.top_scoring_matches(select_season(), select_league(), head=10),
-        "Goal Distribution",
+        "League Goal Distribution",
+        "Team Goal Distribution",
     ],
     # # 6. Team Form Analysis
     # [
