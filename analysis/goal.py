@@ -1,3 +1,4 @@
+from analysis.tools import select_team
 from data.data import data
 from pandas import DataFrame
 from tools.func import dataframe_as_table
@@ -68,6 +69,20 @@ def league_goal_distribution(season: int, league: str, show: bool = True) -> Dat
 
     if show:
         print("\n" + "=== The frequency table of league matches ===", end="")
+        dataframe_as_table(dataframe=result)
+
+    return result
+
+
+def team_goal_distribution(season: int, league: str, show: bool = True) -> DataFrame:
+    "Creates a frequency distribution table of goals scored per match in a league."
+
+    team = select_team(league=league)
+
+    result = goal_distribution(season=season, league=league, team=team)
+
+    if show:
+        print("\n" + f"=== The frequency table of {team} matches ===", end="")
         dataframe_as_table(dataframe=result)
 
     return result
