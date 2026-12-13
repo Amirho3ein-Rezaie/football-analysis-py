@@ -90,7 +90,7 @@ FUNC_LIST = [  # test list in dev will be full of functions
     # 5. Goal Statistics
     [
         lambda: goal.top_scoring_matches(select_season(), select_league(), head=10),
-        "League Goal Distribution",
+        lambda: goal.league_goal_distribution(select_season(), select_league()),
         "Team Goal Distribution",
     ],
     # # 6. Team Form Analysis

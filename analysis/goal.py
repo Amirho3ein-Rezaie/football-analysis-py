@@ -59,3 +59,15 @@ def goal_distribution(season: int, league: str, team: str = "") -> DataFrame:
     ).round(2)
 
     return dataframe
+
+
+def league_goal_distribution(season: int, league: str, show: bool = True) -> DataFrame:
+    "Creates a frequency distribution table of goals scored per match in a league."
+
+    result = goal_distribution(season=season, league=league)
+
+    if show:
+        print("\n" + "=== The frequency table of league matches ===", end="")
+        dataframe_as_table(dataframe=result)
+
+    return result
