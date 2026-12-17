@@ -22,7 +22,7 @@ def select_season() -> int:
     return select_type_option(seasons, SelectionType.INT, "Enter the Season : ")
 
 
-def select_result_match() -> str:
+def select_res_match() -> str:
     dataframe = data.get_data()
     results = dataframe["Winner"].unique()
 

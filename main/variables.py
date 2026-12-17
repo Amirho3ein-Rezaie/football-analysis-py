@@ -1,10 +1,5 @@
 from analysis import goal, leagues, standings, teams, home_away, seasons
-from analysis.tools import (
-    select_league,
-    select_season,
-    select_result_match,
-    select_team,
-)
+from analysis.tools import select_league, select_season, select_res_match
 
 # varialbes
 DEBUG = True
@@ -72,9 +67,7 @@ FUNC_LIST = [  # test list in dev will be full of functions
         lambda: leagues.total_matches_played(select_league()),
         lambda: leagues.total_goals(select_league(), select_season()),
         lambda: leagues.avrg_total_per_league(select_league(), select_season()),
-        lambda: leagues.match_result_number(
-            select_league(), select_season(), select_result_match()
-        ),
+        lambda: leagues.match_res(select_league(), select_season(), select_res_match()),
     ],
     # 2. League Standings
     [
