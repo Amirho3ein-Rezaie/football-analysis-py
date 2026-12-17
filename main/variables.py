@@ -1,5 +1,10 @@
-from analysis import goal, leagues, standings, teams, home_away
-from analysis.tools import select_league, select_season, select_result_match
+from analysis import goal, leagues, standings, teams, home_away, seasons
+from analysis.tools import (
+    select_league,
+    select_season,
+    select_result_match,
+    select_team,
+)
 
 # varialbes
 DEBUG = True
@@ -102,7 +107,7 @@ FUNC_LIST = [  # test list in dev will be full of functions
     # ],
     # 7. Season Comparison
     [
-        "Team Performance Across Seasons",
+        lambda: seasons.team_performance_in_leagues(select_league()),
         "League Average Goals Comparison",
         "Team Points Comparison Across Seasons",
         "Team Ranking Changes Across Seasons",
