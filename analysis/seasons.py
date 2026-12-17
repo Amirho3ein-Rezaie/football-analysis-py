@@ -1,6 +1,7 @@
 from analysis.tools import select_team
 from data.data import data
-from pandas import DataFrame
+from pandas import DataFrame, Series
+from tools.func import dataframe_as_table
 
 
 def team_performance_in_leagues(league: str, show: bool = True) -> DataFrame:
@@ -18,31 +19,30 @@ def team_performance_in_leagues(league: str, show: bool = True) -> DataFrame:
     matches = dataframe[condition]
 
     # perpare and the main datas from the raw dataset
-    temp_result = []
     matches_groupby = matches.groupby("Season")
-    temp_result.append(
-        {
-            "matches": matches_groupby.apply(
-                lambda group: (
-                    (group["Home-Team"] == team) | (group["Away-Team"] == team)
-                ).sum()
-            ),
-            "wins": matches_groupby.apply(
-                lambda group: (
+
+    result = matches_groupby.apply(
+        lambda group: Series(  # Create a Series for each group as a record.
+            {
+                "Matches": len(group),
+                "Wins": (
                     ((group["Home-Team"] == team) & (group["Winner"] == "H")).sum()
                     + ((group["Away-Team"] == team) & (group["Winner"] == "A")).sum()
-                )
-            ),
-            "draws": matches_groupby.apply(
-                lambda group: ((group["Winner"] == "D").sum())
-            ),
-            "losses": matches_groupby.apply(
-                lambda group: (
+                ),
+                "Draws": (group["Winner"] == "D").sum(),
+                "Losses": (
                     ((group["Home-Team"] == team) & (group["Winner"] == "A")).sum()
                     + ((group["Away-Team"] == team) & (group["Winner"] == "H")).sum()
-                )
-            ),
-        }
-    )
+                ),
+            }
+        )
+    ).reset_index()
 
-    print(temp_result)
+    result["Win-Rate"] = (result["Wins"] / result["Matches"] * 100).round(2)
+
+    # show the result of analysi and return it
+    if show:
+        print("\n" + f"=== {team} performance across the seasons ===", end="")
+        dataframe_as_table(dataframe=result)
+
+    return result
