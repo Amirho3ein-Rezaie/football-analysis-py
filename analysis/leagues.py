@@ -1,7 +1,6 @@
 from pandas import DataFrame
 from data.data import data
 from tools.func import display_result, dataframe_as_table
-import numpy
 
 
 def total_matches_played(league: str, show: bool = True) -> int:
@@ -100,7 +99,7 @@ def match_res(league: str, season: int, rst: str, show: bool = True) -> int:
     return total
 
 
-def league_average_goal_comparison(season: int = 0, show: bool = True) -> DataFrame:
+def league_goal_comparison(season: int = 0) -> DataFrame:
     "Compares average goals per match across different leagues."
 
     dataframe = data.get_data()
@@ -127,8 +126,16 @@ def league_average_goal_comparison(season: int = 0, show: bool = True) -> DataFr
         .reset_index()
     )
 
+    return result
+
+
+def league_goal_comparison_seasons(show: bool = True) -> DataFrame:
+    "Compares average goals per match across different leagues of all seasons."
+
+    result = league_goal_comparison()
+
     if show:
-        print("\n" + "=== The Leagues goal informations ===", end="")
+        print("\n" + "=== Leagues goal informations in the all of seasons ===", end="")
         dataframe_as_table(dataframe=DataFrame(result))
 
     return result
