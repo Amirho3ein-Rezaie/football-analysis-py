@@ -27,6 +27,7 @@ SUB_ANALYSIS = [
     # 2. League Standings
     [
         "Team Rankings",  # Ranking of teams based on their points.
+        "League Average Goals Comparison",  # Comparison of average goals per match across seasons.
     ],
     # 3. Team Performance Analysis
     [
@@ -56,7 +57,6 @@ SUB_ANALYSIS = [
     # 7. Season Comparison
     [
         "Team Performance Across Seasons",  # Comparison of team performance across different seasons.
-        "League Average Goals Comparison",  # Comparison of average goals per match across seasons.
         "Team Ranking Changes Across Seasons",  # Changes in team rankings across different seasons.
     ],
 ]
@@ -100,7 +100,6 @@ FUNC_LIST = [  # test list in dev will be full of functions
     # 7. Season Comparison
     [
         lambda: seasons.team_performance_in_leagues(select_league()),
-        "League Average Goals Comparison",
         "Team Ranking Changes Across Seasons",
     ],
 ]
