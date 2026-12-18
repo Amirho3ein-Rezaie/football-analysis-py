@@ -1,5 +1,7 @@
+from pandas import DataFrame
 from data.data import data
-from tools.func import display_result
+from tools.func import display_result, dataframe_as_table
+import numpy
 
 
 def total_matches_played(league: str, show: bool = True) -> int:
@@ -96,3 +98,37 @@ def match_res(league: str, season: int, rst: str, show: bool = True) -> int:
         )
 
     return total
+
+
+def league_average_goal_comparison(season: int = 0, show: bool = True) -> DataFrame:
+    "Compares average goals per match across different leagues."
+
+    dataframe = data.get_data()
+
+    # filter data if need
+    if season != 0:
+        dataframe = dataframe[dataframe["Season"] == season]
+
+    # get the main data
+    result = (
+        dataframe.groupby("League")
+        .aggregate(
+            matches=("Total-Goals", "count"),
+            total_goals=("Total-Goals", "sum"),
+            average_goals=("Total-Goals", "mean"),
+            median_goals=("Total-Goals", "median"),
+            home_goals_total=("Home-Goals", "sum"),
+            away_goals_total=("Away-Goals", "sum"),
+            average_home_goals=("Home-Goals", "mean"),
+            average_away_goals=("Away-Goals", "mean"),
+            highest_goals=("Total-Goals", "max"),
+        )
+        .round(2)
+        .reset_index()
+    )
+
+    if show:
+        print("\n" + "=== The Leagues goal informations ===", end="")
+        dataframe_as_table(dataframe=DataFrame(result))
+
+    return result
