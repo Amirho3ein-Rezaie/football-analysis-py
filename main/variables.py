@@ -23,8 +23,8 @@ SUB_ANALYSIS = [
         "Total Goals",  # Total number of goals scored in all matches.
         "Average Goals per Match",  # Average number of goals scored per match.
         "Number Result Matches (Number)",  # Number of matches won by home teams.
-        "League Average Goals Comparison (all leagues)",  # Comparison of average goals per match across seasons.
-        "League Average Goals Comparison (one league)",  # Comparison of average goals per match across season.
+        "League Goals Comparison (all leagues)",  # Comparison of average goals per match across seasons.
+        "League Goals Comparison (one league)",  # Comparison of average goals per match across season.
     ],
     # 2. League Standings
     [
@@ -68,8 +68,8 @@ FUNC_LIST = [  # test list in dev will be full of functions
         lambda: leagues.total_goals(select_league(), select_season()),
         lambda: leagues.avrg_total_per_league(select_league(), select_season()),
         lambda: leagues.match_res(select_league(), select_season(), select_res_match()),
-        "League Average Goals Comparison (all leagues)",  # Comparison of average goals per match across seasons.
-        "League Average Goals Comparison (one league)",  # Comparison of average goals per match across season.
+        lambda: leagues.league_goal_comparison_seasons(),
+        lambda: leagues.league_goal_comparison_season(select_season()),
     ],
     # 2. League Standings
     [

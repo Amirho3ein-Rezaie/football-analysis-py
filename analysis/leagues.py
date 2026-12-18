@@ -139,3 +139,17 @@ def league_goal_comparison_seasons(show: bool = True) -> DataFrame:
         dataframe_as_table(dataframe=DataFrame(result))
 
     return result
+
+
+def league_goal_comparison_season(season: int, show: bool = True) -> DataFrame:
+    "Compares average goals per match across different leagues of one seasons."
+
+    result = league_goal_comparison(season=season)
+
+    if show:
+        print(
+            "\n" + f"=== Leagues goal informations in the all of {season} ===", end=""
+        )
+        dataframe_as_table(dataframe=DataFrame(result))
+
+    return result
