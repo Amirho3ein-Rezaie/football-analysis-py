@@ -10,11 +10,12 @@ GO_BACK_OPTION = 0
 ANALYSIS = [
     "League Overview",
     "League Standings",
-    "Team Performance Analysis",
+    "Team Performance",
     "Home & Away Performance",
     "Goal Statistics",
     "Season Comparison",
     "Predictions",
+    "First Half"
 ]
 SUB_ANALYSIS = [
     # 1. League Overview
@@ -27,7 +28,7 @@ SUB_ANALYSIS = [
     [
         "Team Rankings",  # Ranking of teams based on their points.
     ],
-    # 3. Team Performance Analysis
+    # 3. Team Performance
     [
         "Wins, Draws and Losses",  # Comparison of wins, draws and losses for each team.
         "Teams Performance Overview",  # Average points, Average goals, Average goals earned per match by each team.
@@ -56,6 +57,14 @@ SUB_ANALYSIS = [
         "Draw Prediction Accuracy",  # Measures how often matches predicted as draws actually end in a draw.
         "Match Outcome Prediction Accuracy",  # Measures the overall accuracy of predicting home wins, draws, and away wins.
     ],
+    # 8. First half
+    [
+        "First Half Results",  # Analyzes the number of home wins, draws, and away wins in the first half.
+        "First Half Goal Distribution",  # Analyzes the frequency distribution of goals scored in the first half.
+        "First Half Team Performance",  # Evaluates teams' performance based on their first-half results.
+        "First Half vs Full Time Results",  # Compares match results at half-time with final match results.
+        "First Half Goal Comparison",  # Compares the average number of first-half goals across leagues.
+    ],
 ]
 FUNC_LIST = [  # test list in dev will be full of functions
     # 1. League Overview
@@ -68,7 +77,7 @@ FUNC_LIST = [  # test list in dev will be full of functions
     [
         lambda: standings.team_ranking(select_league(), select_season()),
     ],
-    # 3. Team Performance Analysis
+    # 3. Team Performance
     [
         lambda: teams.team_win_draw_lose_compare(select_season()),
         lambda: teams.average_stats(select_season()),
@@ -96,5 +105,13 @@ FUNC_LIST = [  # test list in dev will be full of functions
         "Favorite Prediction Accuracy",
         "Draw Prediction Accuracy",
         "Match Outcome Prediction Accuracy",
+    ],
+    # 8. First half
+    [
+        "First Half Results",
+        "First Half Goal Distribution",
+        "First Half Team Performance",
+        "First Half vs Full Time Results",
+        "First Half Goal Comparison",
     ],
 ]
