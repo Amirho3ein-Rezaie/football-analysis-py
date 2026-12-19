@@ -5,7 +5,7 @@ from .tools import team_info
 
 
 def team_ranking(league: str, season: int, show: bool = True) -> DataFrame:
-    "Calculating the points of each team and show the table of the league in the season"
+    "Calculating the points of each team and show a not sorted table of the league in the season"
 
     dataframe = data.get_data()
 
