@@ -18,7 +18,7 @@ def team_ranking(league: str, season: int, show: bool = True) -> DataFrame:
         "Matches": [],
         "Wins": [],
         "Draws": [],
-        "Loses": [],
+        "Losses": [],
         "+/-": [],
         "GD": [],
         "Points": [],
@@ -38,7 +38,7 @@ def team_ranking(league: str, season: int, show: bool = True) -> DataFrame:
         draws = team_info(team, league=league, season=season)["draws"]
 
         matches = team_info(team, league=league, season=season)["matches"]
-        loses = team_info(team, league=league, season=season)["loses"]
+        loses = team_info(team, league=league, season=season)["losses"]
 
         point = wins * 3 + draws
 
@@ -47,7 +47,7 @@ def team_ranking(league: str, season: int, show: bool = True) -> DataFrame:
         temp_table["Matches"].append(matches)
         temp_table["Wins"].append(wins)
         temp_table["Draws"].append(draws)
-        temp_table["Loses"].append(loses)
+        temp_table["Losses"].append(loses)
         temp_table["+/-"].append(f"{positive_goal}-{negative_goal}")
         temp_table["GD"].append(positive_goal - negative_goal)
         temp_table["Points"].append(point)

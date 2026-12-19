@@ -60,7 +60,7 @@ def team_info(team: str, season: int, league: str = "") -> dict:
     matches = dataframe.loc[condition & team_con].__len__()
 
     # loses
-    loses = matches - (wins + draws)
+    losses = matches - (wins + draws)
 
     # goals
     p_goal = sum(
@@ -73,7 +73,7 @@ def team_info(team: str, season: int, league: str = "") -> dict:
     return {
         "wins": wins,
         "draws": draws,
-        "loses": loses,
+        "losses": losses,
         "matches": matches,
         "s-goals": p_goal,
         "c-goals": n_goal,
