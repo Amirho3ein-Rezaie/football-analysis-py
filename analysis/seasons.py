@@ -1,7 +1,8 @@
 from analysis.tools import select_team
 from data.data import data
-from pandas import DataFrame, Series
+from pandas import DataFrame, Series, concat
 from tools.func import dataframe_as_table
+from .standings import team_ranking
 
 
 def team_performance_in_leagues(league: str, show: bool = True) -> DataFrame:
@@ -43,6 +44,38 @@ def team_performance_in_leagues(league: str, show: bool = True) -> DataFrame:
     # show the result of analysi and return it
     if show:
         print("\n" + f"=== {team} performance across the seasons ===", end="")
+        dataframe_as_table(dataframe=result)
+
+    return result
+
+
+def team_across_seasons(league: str, show: bool = True) -> DataFrame:
+    "Tracks changes in a team's league position across different seasons."
+
+    team = select_team(league=league)
+    seasons = data.get_data()["Season"].unique().tolist()
+
+    temp_result = []
+    for season in seasons:
+        league_data = (
+            team_ranking(league=league, season=season, show=False)
+            .sort_values("Points", ascending=False)
+            .reset_index(drop=True)
+        )
+
+        league_data["Position"] = range(1, len(league_data) + 1)  # add rank column
+        league_data["Season"] = season
+
+        team_data = league_data[league_data["Team"] == team][
+            ["Team", "Season", "Position", "Wins", "Draws", "Losses", "Points"]
+        ]
+
+        temp_result.append(team_data)
+
+    result = concat(temp_result, ignore_index=True)
+
+    if show:
+        print("\n" + f"=== The performace {team} across the seasons === ", end="")
         dataframe_as_table(dataframe=result)
 
     return result

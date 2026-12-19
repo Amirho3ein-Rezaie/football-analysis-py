@@ -15,7 +15,7 @@ ANALYSIS = [
     "Goal Statistics",
     "Season Comparison",
     "Predictions",
-    "First Half"
+    "First Half",
 ]
 SUB_ANALYSIS = [
     # 1. League Overview
@@ -98,7 +98,7 @@ FUNC_LIST = [  # test list in dev will be full of functions
     # 6. Season Comparison
     [
         lambda: seasons.team_performance_in_leagues(select_league()),
-        "Team Ranking Changes Across Seasons",
+        lambda: seasons.team_across_seasons(select_league()),
     ],
     # 7. Predictions
     [
