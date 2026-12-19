@@ -13,8 +13,8 @@ ANALYSIS = [
     "Team Performance Analysis",
     "Home & Away Performance",
     "Goal Statistics",
-    # "Team Form Analysis",
     "Season Comparison",
+    "Predictions",
 ]
 SUB_ANALYSIS = [
     # 1. League Overview
@@ -45,17 +45,16 @@ SUB_ANALYSIS = [
         "League Goal Distribution",  # Distribution of goals scored across one league matches.
         "Team Goal Distribution",  # Distribution of goals scored across one team matches.
     ],
-    # # 6. Team Form Analysis
-    # [
-    #     "Recent Match Results",  # Results of each team's most recent matches.
-    #     "Wins, Draws and Losses Trend",  # Trend of wins, draws and losses in recent matches.
-    #     "Points in Recent Matches",  # Points earned by each team in recent matches.
-    #     "Recent Team Form Comparison",  # Comparison of teams based on their recent performance.
-    # ],
-    # 7. Season Comparison
+    # 6. Season Comparison
     [
         "Team Performance Across Seasons",  # Comparison of team performance across different seasons.
         "Team Ranking Changes Across Seasons",  # Changes in team rankings across different seasons.
+    ],
+    # 7. Predictions
+    [
+        "Favorite Prediction Accuracy",  # Measures how often the team with the lowest pre-match odds wins.
+        "Draw Prediction Accuracy",  # Measures how often matches predicted as draws actually end in a draw.
+        "Match Outcome Prediction Accuracy",  # Measures the overall accuracy of predicting home wins, draws, and away wins.
     ],
 ]
 FUNC_LIST = [  # test list in dev will be full of functions
@@ -87,16 +86,15 @@ FUNC_LIST = [  # test list in dev will be full of functions
         lambda: goal.league_goal_distribution(select_season(), select_league()),
         lambda: goal.team_goal_distribution(select_season(), select_league()),
     ],
-    # # 6. Team Form Analysis
-    # [
-    #     "Recent Match Results",
-    #     "Wins, Draws and Losses Trend",
-    #     "Points in Recent Matches",
-    #     "Recent Team Form Comparison",
-    # ],
-    # 7. Season Comparison
+    # 6. Season Comparison
     [
         lambda: seasons.team_performance_in_leagues(select_league()),
         "Team Ranking Changes Across Seasons",
+    ],
+    # 7. Predictions
+    [
+        "Favorite Prediction Accuracy",
+        "Draw Prediction Accuracy",
+        "Match Outcome Prediction Accuracy",
     ],
 ]
